@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Staging model for TPCH ORDERS"
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests: [not_null]
+
+  - name: stg_lineitem
+    description: "Staging model for TPCH LINEITEM"
+    columns:
+      - name: order_id
+        tests: [not_null]
+
+  - name: fct_order_revenue
+    description: "Fact table with aggregated order revenue"
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: net_revenue
+        description: "Revenue after discounts"
+
+  - name: dim_customers
+    description: "Customer dimension with basic attributes"
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
